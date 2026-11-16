@@ -26,8 +26,8 @@ GAMES = [
         'name': 'Mine by Day',
         'status': {'en': 'In development', 'tr': 'Geliştiriliyor'},
         'tagline': {
-            'en': 'Mine by day, defend your camp by night.',
-            'tr': 'Gündüz kaz, gece kampını savun.',
+            'en': 'Mine by day, hold the walls by night.',
+            'tr': 'Gündüz kaz, gece surları tut.',
         },
         'files': {
             'wiki/index.html': r'D:\Projects\Personal\Idle Miner\tools\wiki\out\index.html',
