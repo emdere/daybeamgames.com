@@ -9,6 +9,8 @@ Static site for Daybeam Games, hosted on GitHub Pages. No build step.
 | Privacy Policy | `/en/privacy/` | `/tr/privacy/` |
 | Account deletion | `/en/delete-account/` | `/tr/delete-account/` |
 
+Short links `/privacy`, `/terms`, `/delete-account` redirect to `/tr/...` when the browser language is Turkish, otherwise `/en/...` (used by existing app store listings, e.g. Word Harvest).
+
 ## Google Play Console
 - Privacy policy URL: `https://daybeamgames.com/en/privacy/`
 - Account deletion URL (Data safety): `https://daybeamgames.com/en/delete-account/`
