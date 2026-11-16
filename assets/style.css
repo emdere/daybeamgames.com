@@ -222,3 +222,11 @@ th { font-weight: 600; }
   font-weight: 500;
 }
 .contact-link:hover { border-color: var(--accent); }
+
+/* Games */
+.game-list { display: grid; gap: 16px; margin-top: 24px; }
+.game-card { display: block; padding: 20px 22px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.game-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.game-card h2 { margin: 10px 0 4px; }
+.game-card p { margin: 0; color: var(--muted); }
+.game-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
