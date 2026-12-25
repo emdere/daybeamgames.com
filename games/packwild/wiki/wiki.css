@@ -1,3 +1,274 @@
+/* Card styles read from the game by tools/cardkit.cjs. Do not edit here. */
+@media (prefers-reduced-motion: reduce){:where(.gcScope) :is(.gc-game,#_) .vjPrint{animation: auto ease 0s 1 normal none running none !important;}}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .arrival.vjPrint){--metal: linear-gradient(122deg,#fff9b1,#bf6527 13%,#fff0a0 25%,#fffde2 31%,#ed9733 42%,#9b421f 55%,#ffdc6d 69%,#fffad0 80%,#cc7222 94%,#ffdf82) var(--x,50%) 50%/160% 100%; --enamel: linear-gradient(151deg,#512952,#281638 33%,#421b42 70%,#24132e); position: relative; isolation: isolate; overflow: hidden; background: var(--metal); border: 2px solid rgb(109, 51, 28); color: rgb(255, 242, 191); box-shadow: rgb(255, 250, 199) 0px 0px 0px 1px inset, rgba(53, 20, 53, 0.4) 0px 4px 10px;}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .arrival.vjPrint)::before{content: ""; position: absolute; inset: 5px; z-index: -2; border-radius: 10px; background: var(--enamel); box-shadow: rgb(118, 57, 24) 0px 0px 0px 1px, rgb(57, 21, 53) 0px 0px 0px 2px inset, rgb(255, 218, 131) 0px 0px 0px 3px inset;}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint).dawn0::before{inset: 3px; box-shadow: rgb(112, 59, 37) 0px 0px 0px 1px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardWindow::before{display: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardWindow{position: relative; isolation: isolate; overflow: hidden; border: 2px solid rgb(255, 219, 134); border-radius: 10px; box-shadow: rgb(98, 35, 43) 0px 0px 0px 1px;}
+:where(.gcScope) .vjSky{position: absolute; inset: 0px; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(rgba(255, 141, 110, 0.533), rgba(255, 228, 147, 0.2) 55%, rgba(81, 34, 60, 0.333)), url("img/card/biomes-dawn-field.webp") center center / cover;}
+:where(.gcScope) .vjSky::before,:where(.gcScope) .vjSky::after{content: ""; position: absolute; inset: 0px;}
+:where(.gcScope) .vjSky::before{background: repeating-conic-gradient(from -5deg at 50% 62%, rgba(255, 249, 181, 0.15) 0deg, transparent 9deg, transparent 18deg), radial-gradient(at 50% 62%, rgb(255, 248, 170), transparent 70%);}
+:where(.gcScope) .vjSky.dawn2::after{width: 54%; aspect-ratio: 1 / 1; inset: 52% auto auto 50%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(rgb(255, 252, 217) 55%, rgb(255, 223, 107) 69%, rgb(255, 251, 212) 70%); box-shadow: rgb(255, 181, 50) 0px 0px 18px 7px, rgba(255, 202, 72, 0.267) 0px 0px 0px 6px, rgb(255, 245, 190) 0px 0px 0px 7px, rgba(255, 199, 90, 0.267) 0px 0px 0px 13px, rgb(255, 232, 148) 0px 0px 0px 14px;}
+:where(.gcScope) .vjSky i{position: absolute; aspect-ratio: 1 / 1; background: rgb(255, 251, 208); clip-path: polygon(50% 0px, 62% 37%, 100% 50%, 62% 63%, 50% 100%, 38% 63%, 0px 50%, 38% 37%); z-index: 1;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardTitle{padding: 0px 4px; text-shadow: rgb(34, 14, 48) 0px 2px 2px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardHp{color: rgb(255, 227, 174);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardRibbon{background: var(--metal); color: rgb(57, 21, 41); border: 1px solid rgb(255, 233, 155); border-radius: 4px; text-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardRibbon b{font-style: normal; font-size: 14px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardRibbon b::before,:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardRibbon b::after{display: inline-block; content: ""; background: rgb(129, 58, 48); rotate: 45deg; width: 6px; height: 6px; border: 0px; margin: 0px 7px 2px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardAttack strong{color: rgb(255, 220, 116);}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .vjPrint .cardSkill{color: rgb(255, 243, 208); background: rgba(27, 12, 38, 0.24); border-color: rgb(218, 150, 91);}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .vjPrint .cardSkill :is(em, strong){color: rgb(255, 218, 144);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardWindow .pet{filter: drop-shadow(rgba(65, 21, 48, 0.6) 0px 3px 2px) drop-shadow(rgb(255, 249, 173) 0px 0px 3px);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardWindow{position: static; isolation: auto; overflow: visible; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; box-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardWindow::after{display: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .hatchArt{transform: translateY(-9px);}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint) .vjSky.dawn3{inset: 6px; border: 2px solid rgb(255, 232, 151); border-radius: 10px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardRibbon{position: relative; z-index: 3;}
+@media (prefers-reduced-motion: no-preference){:where(.gcScope) .vjSky i{animation: 3.6s ease-in-out 0s infinite normal none running vjEmber;}}
+@media (prefers-reduced-motion: no-preference){:where(.gcScope) .vjSky:not(.dawn0)::before{animation: 5s ease-in-out 0s infinite alternate none running vjGlow;}}
+:where(.gcScope) .vjInlay{position: absolute; inset: 6px; overflow: hidden; border-radius: 9px; z-index: 4; pointer-events: none;}
+:where(.gcScope) .vjInlay svg{position: absolute; width: 18%; left: 0px; top: 0px;}
+:where(.gcScope) .vjInlay svg:nth-child(2n){left: auto; right: 0px; scale: -1 1;}
+:where(.gcScope) .vjInlay svg:nth-child(n+3){top: auto; bottom: 0px; transform: scaleY(-1);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint .cardRibbon{background: linear-gradient(110deg,#ffce65,#fff8cf 35%,#ffdf87 60%,#fff5ba 75%,#ffc262) var(--x,50%) 0/160% 100%;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardTitle{padding: 0px 10px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardSkill{padding-inline: 14px;}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint){--glint: linear-gradient(115deg,transparent 33%,#ffeeb328 41%,#fffdecad 48%,#fffffb38 51%,transparent 59%) var(--beam,50%) 50%/280% 100%; --etch: repeating-radial-gradient(ellipse at 15% 42%,#fff5bd45 0 .6px,transparent 1px 4px);}
+:where(.gcScope) .vjFilm{position: absolute; inset: 3px; pointer-events: none; z-index: 3; border-radius: 12px; mix-blend-mode: screen;}
+:where(.gcScope) .vjPrint :is(.cardTitle, .cardRibbon, .cardAttack, .cardSkill){position: relative; z-index: 4;}
+:where(.gcScope) .vjSky.dawn0::before{background: var(--glint,linear-gradient(transparent,transparent)),repeating-conic-gradient(at 50% 62%,#fff7ad52,transparent 12deg 20deg);}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint).dawn0{--enamel: repeating-linear-gradient(115deg,#fff4 0 .5px,transparent 1px 4px),linear-gradient(135deg,#fff8cc,#e8ac66 36%,#fff0ba 67%,#ffcd83); color: rgb(84, 35, 51); text-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn0 :is(.cardTitle, .cardHp, .cardAttack strong){color: rgb(99, 35, 53); text-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .vjPrint.dawn0 .cardSkill{background: rgba(255, 247, 206, 0.4); color: rgb(80, 33, 57); border-color: rgb(171, 95, 58);}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .vjPrint.dawn0 .cardSkill :is(em, strong){color: rgb(124, 59, 41);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn0 .cardRibbon{background: rgb(121, 43, 45); color: rgb(255, 249, 204);}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint).dawn1{--metal: linear-gradient(125deg,#a6fcff,#524fa6,#fff,#91f1ff,#af87ff,#e8ffff) var(--x,50%) 0/175% 100%; --enamel: linear-gradient(128deg,#0c204e,#414198,#092149 68%,#156b91); border-color: rgb(25, 23, 68); color: rgb(242, 252, 255);}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjCard, .vjPrint).dawn1::before{inset: 6px; box-shadow: rgb(24, 34, 83) 0px 0px 0px 2px, rgb(156, 250, 255) 0px 0px 0px 1px inset;}
+:where(.gcScope) .dawn1 .vjFilm{background: var(--glint),conic-gradient(from 45deg,#4cf9ff66,#8b68ff22,#b6e8ff70,#111c4f18,#4cf9ff66) 0 0/19px 19px; mask-image: linear-gradient(black 12%, transparent 24%, transparent 55%, black 70%); opacity: 0.8;}
+:where(.gcScope) .vjSky.dawn1{background: linear-gradient(135deg,#151452,#3b37a5 34%,#08c4db 55%,#ffe1bc 68%,#ff6a97 78%,#48217b) var(--x,50%) 0/155% 100%;}
+:where(.gcScope) .vjSky.dawn1::before{background: repeating-linear-gradient(121deg,transparent 0 9%,#a3fcff52 10%,transparent 14%),radial-gradient(ellipse at var(--x,50%) 65%,#ffffffb0,transparent 48%);}
+:where(.gcScope) :is(.gc-game,#_) .dawn1 :is(.cardWindow, .vjScene){border-color: rgb(166, 252, 255); border-radius: 34px 5px; box-shadow: rgb(19, 16, 66) 0px 0px 0px 2px, rgb(105, 255, 250) 0px 0px 10px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn1 .cardRibbon{background: var(--metal); color: rgb(17, 23, 76); border-color: rgb(169, 250, 255); border-radius: 12px 2px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn1 :is(.cardTitle, .cardHp, .cardAttack strong){color: rgb(222, 255, 255); text-shadow: rgb(3, 10, 64) 0px 2px 2px;}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .vjPrint.dawn1 .cardSkill{border-color: rgb(138, 223, 254); background: rgba(14, 23, 74, 0.67); color: white;}
+:where(.gcScope) .vjSky.dawn2{background: linear-gradient(transparent 54%, rgba(38, 8, 35, 0.75) 80%), repeating-conic-gradient(from 6deg at 42% 42%, rgba(255, 186, 71, 0.17) 0deg, rgba(255, 186, 71, 0.17) 5deg, transparent 6deg, transparent 17deg), linear-gradient(155deg, rgb(45, 10, 73), rgb(198, 9, 85) 26%, rgb(255, 103, 18) 54%, rgb(155, 8, 61) 54.5%, rgb(71, 10, 41) 73%, rgb(32, 10, 44));}
+:where(.gcScope) :is(.gc-game,#_) :is(.vjPrint, .vjCard).dawn2{border-color: rgb(99, 13, 48); background: linear-gradient(140deg, rgb(255, 240, 161), rgb(238, 70, 60), rgb(255, 185, 66), rgb(175, 21, 66));}
+:where(.gcScope) :is(.gc-game,#_) .dawn2 :is(.cardWindow, .vjScene){position: static; isolation: auto; overflow: visible; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; background: none; box-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn2 .cardWindow::after{display: none;}
+:where(.gcScope) :is(.gc-game,#_) .dawn2 .vjSky{inset: 4px; border-radius: 10px;}
+:where(.gcScope) .dawn2 .vjSky::after{top: 40%; left: 43%; width: 61%;}
+:where(.gcScope) .dawn2 .vjFilm{background: var(--glint),repeating-conic-gradient(at 43% 40%,#ffdf7b99,transparent 1deg 6deg); mask-image: radial-gradient(circle at 43% 40%, transparent 27%, black 46%, transparent 61%);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn2 .hatchArt{transform: translate(8px, -10px) rotate(-8deg);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn2 .cardRibbon{background: linear-gradient(90deg, rgb(101, 11, 51), rgb(212, 20, 70), rgb(101, 11, 51)); border-color: rgb(255, 204, 109); color: rgb(255, 250, 211); transform: rotate(-3deg); margin-inline: -10px; padding-inline: 16px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn2 .cardAttack{padding-top: 5px;}
+:where(.gcScope) .vjSky.dawn3{background: linear-gradient(rgba(22, 19, 46, 0.96), rgba(98, 53, 109, 0.2) 24%, rgba(255, 183, 51, 0.19) 54%, rgba(26, 23, 48, 0.88) 73%, rgb(11, 20, 38)), url("img/card/biomes-dawn.webp") right center / auto 150%;}
+:where(.gcScope) .vjSky.dawn3::before{background: radial-gradient(at 50% 40%, rgb(255, 245, 121) 0%, rgba(255, 187, 65, 0.565) 18%, transparent 47%);}
+:where(.gcScope) .vjSky.dawn3::after{background: repeating-radial-gradient(circle at 50% 39%, transparent 0px, transparent 24%, rgb(255, 233, 144) 24.2%, rgb(255, 233, 144) 24.6%, transparent 25%, transparent 27%, rgba(255, 233, 144, 0.65) 27.2%, rgba(255, 233, 144, 0.65) 27.5%, transparent 27.8%, transparent 30%); mask-image: linear-gradient(transparent 5%, black 19%, black 60%, transparent 72%);}
+:where(.gcScope) .dawn3 .vjFilm{background: var(--glint),var(--etch),radial-gradient(ellipse at var(--x,50%) var(--y,40%),#ffd54b66,transparent 55%); mask-image: radial-gradient(at 50% 39%, rgba(0, 0, 0, 0.133) 20%, black 62%); opacity: 0.8;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardWindow .pet{filter: drop-shadow(rgb(255, 249, 174) 1px 0px) drop-shadow(rgb(255, 206, 100) -1px 0px) drop-shadow(rgb(255, 189, 48) 0px 0px 6px);}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardRibbon{clip-path: polygon(0px 50%, 6% 0px, 94% 0px, 100% 50%, 94% 100%, 6% 100%); padding-inline: 15px;}
+:where(.gcScope) :is(.gc-game,#_) .vjPrint.dawn3 .cardTitle b{color: rgb(255, 223, 116); letter-spacing: 0.2px;}
+:where(.gcScope) *{box-sizing: border-box; -webkit-tap-highlight-color: transparent;}
+:where(.gcScope) button{position: relative; font: inherit; color: inherit; background: none; border: 0px; padding: 0px; cursor: pointer; touch-action: manipulation; text-shadow: rgb(58, 24, 12) 0px 2px 1px; transition: filter 0.14s;}
+:where(.gcScope) button:enabled:hover{filter: brightness(1.13);}
+:where(.gcScope) button:enabled:active{translate: 0px 2px; filter: brightness(0.97);}
+:where(.gcScope) button:focus-visible{outline: 3px solid rgb(255, 239, 112); outline-offset: 3px;}
+:where(.gcScope) img,:where(.gcScope) svg{vertical-align: middle; pointer-events: none;}
+:where(.gcScope) .ic{width: 1.6em; height: 1.6em; object-fit: contain; filter: drop-shadow(rgba(51, 19, 3, 0.29) 0px 2px 1px); flex-shrink: 0;}
+:where(.gcScope) .pet{display: block; background-image: var(--pet); background-size: 400% 200%; aspect-ratio: 1 / 1; width: 100%; background-repeat: no-repeat; position: relative; pointer-events: none;}
+:where(.gcScope) :is(.gc-content,#_) em{font-style: normal;}
+:where(.gcScope) :is(.gc-content,#_) small{display: block; color: rgb(255, 220, 148); margin-top: 3px;}
+@media (prefers-reduced-motion: reduce){:where(.gcScope) .pet{animation: auto ease 0s 1 normal none running none !important;}}
+:where(.gcScope) :is(.gc-panel,#_) :is(.gc-content,#_) small{font: 700 0.85em Georgia; color: rgb(217, 183, 137); letter-spacing: 0.1px;}
+:where(.gcScope) :is(.gc-panel,#_) .ic{width: 1.4em; height: 1.4em;}
+:where(.gcScope) .arrival{grid-area: 1 / 1;}
+:where(.gcScope) .arrival{position: relative; filter: drop-shadow(rgba(37, 16, 40, 0.22) 0px 4px 2px);}
+:where(.gcScope) .hatchArt{display: block; position: relative; flex-shrink: 0;}
+:where(.gcScope) .hatchArt .pet{position: absolute; top: var(--y); left: var(--x); width: var(--size);}
+:where(.gcScope) :is(.gc-game,#_) :is(.cardWindow .hatchArt, .tc .arenaArt, .pdTile .arenaArt, .slotArt) .pet:is(.moonDrake, .sparkBadger){position: absolute; inset: 0px; width: 100%; height: 100%; background: url("img/card/route-portraits.webp") left center / 200% auto no-repeat; animation: auto ease 0s 1 normal none running none;}
+:where(.gcScope) :is(.gc-game,#_) :is(.cardWindow .hatchArt, .tc .arenaArt, .pdTile .arenaArt, .slotArt) .pet.sparkBadger{background-position: right center;}
+:where(.gcScope) :is(.gc-game,#_) .cardWindow .hatchArt .pet:is(.moonDrake, .sparkBadger){scale: 1.17; filter: drop-shadow(rgba(0, 0, 0, 0.4) 0px 4px 2px);}
+:where(.gcScope) img.ic[src$="fist.png"]{object-fit: contain;}
+:where(.gcScope) .hatchStage .arrival{--paper: color-mix(in srgb,var(--rim) 26%,#fff8d8); isolation: isolate; width: 252px; height: 352px; display: grid; grid-template-rows: 47px 157px 24px 48px 48px; border: 2px solid rgb(114, 80, 34); border-radius: 15px; padding: 11px 14px 13px; background: linear-gradient(125deg, rgb(255, 230, 135), rgb(255, 191, 47) 20%, rgb(255, 244, 160) 29%, rgb(215, 144, 29) 57%, rgb(255, 225, 107) 72%, rgb(255, 192, 48)); box-shadow: rgb(255, 239, 153) 0px 0px 0px 2px inset, rgba(15, 20, 47, 0.333) 0px 6px 13px; color: rgb(36, 31, 42); font: 900 13px / 1.05 Nunito, sans-serif; letter-spacing: -0.25px; text-shadow: none; -webkit-text-stroke: 0px;}
+:where(.gcScope) .hatchStage .arrival::before{content: ""; position: absolute; inset: 8px; z-index: -1; border-radius: 8px; background: repeating-linear-gradient(118deg,#ffffff0c 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 28% 68%,#fff9ed,transparent 66%),linear-gradient(145deg,var(--paper),var(--rim) 46%,var(--paper) 80%,#fffefa); box-shadow: rgba(121, 67, 17, 0.6) 0px 0px 0px 1px inset, rgba(107, 76, 38, 0.28) 0px 0px 12px inset;}
+:where(.gcScope) .cardTitle,:where(.gcScope) .cardHp,:where(.gcScope) .cardRibbon,:where(.gcScope) .cardAttack{display: flex; align-items: center;}
+:where(.gcScope) .cardTitle,:where(.gcScope) .cardRibbon{justify-content: space-between;}
+:where(.gcScope) .cardTitle{gap: 4px; padding: 0px 1px;}
+:where(.gcScope) .cardTitle b{font-weight: 1000; line-height: 1; letter-spacing: -0.6px; text-wrap: balance;}
+:where(.gcScope) .cardHp{white-space: nowrap; font-size: 10px; gap: 3px; color: rgb(160, 31, 54); align-items: baseline;}
+:where(.gcScope) .cardHp strong{font-size: 18px; letter-spacing: -0.7px;}
+:where(.gcScope) .hpHeart{width: 18px; align-self: center;}
+:where(.gcScope) .cardWindow{position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden; border: 3px solid transparent; border-radius: 4px; background: linear-gradient(rgba(255, 255, 255, 0.086), rgba(255, 255, 255, 0)) padding-box, linear-gradient(135deg, rgb(88, 70, 37), rgb(255, 253, 225) 22%, rgb(189, 163, 119) 45%, rgb(255, 246, 211) 75%, rgb(114, 100, 71)) border-box; box-shadow: rgb(99, 81, 53) 0px 0px 0px 1px, rgba(51, 28, 34, 0.29) 0px 2px 3px;}
+:where(.gcScope) .cardWindow::before{content: ""; position: absolute; inset: 0px; z-index: -1; background: url("img/card/route-valley.webp") center 26% / 100% auto; box-shadow: rgba(13, 42, 40, 0.46) 0px 2px 9px inset;}
+:where(.gcScope) .cardWindow::after{content: ""; position: absolute; bottom: 5px; width: 57%; height: 18px; z-index: -1; border-radius: 50%; background: rgba(20, 39, 23, 0.384); filter: blur(2px);}
+:where(.gcScope) .cardWindow .pet{filter: drop-shadow(rgba(36, 25, 36, 0.267) 0px 2px 1px);}
+:where(.gcScope) .cardRibbon{font-size: 11px; margin: 2px 0px 0px; padding: 0px 7px; border-block: 1px solid rgb(136, 112, 56); background: linear-gradient(100deg, rgb(181, 157, 112), rgb(255, 249, 216) 36%, rgb(246, 232, 191) 70%, rgb(200, 179, 138));}
+:where(.gcScope) .cardRibbon b{font-style: italic; font-size: 12px;}
+:where(.gcScope) .cardRibbon b::before{content: ""; display: inline-block; width: 7px; height: 7px; rotate: 45deg; background: var(--rim); border: 1px solid rgb(54, 42, 39); margin-right: 6px;}
+:where(.gcScope) .cardAttack{gap: 5px; padding: 0px 5px; font-size: 12px;}
+:where(.gcScope) .cardAttack .ic{height: 30px; width: 30px; background: radial-gradient(rgb(255, 250, 207), rgb(255, 202, 53)); border: 1px solid rgb(121, 80, 7); border-radius: 50%; padding: 3px;}
+:where(.gcScope) .cardAttack b{font-size: 18px;}
+:where(.gcScope) .cardAttack strong{font-size: 24px; margin-left: auto; font-weight: 1000; letter-spacing: -0.8px;}
+:where(.gcScope) .hatchStage .cardSkill{display: flex; align-items: center; gap: 6px; width: 100%; text-align: left; border-top: 1px solid rgba(83, 72, 49, 0.55); padding: 3px 4px; color: rgb(73, 64, 80); text-shadow: none; font: 900 13px / 1.1 Nunito, sans-serif; letter-spacing: -0.25px; transition: none;}
+:where(.gcScope) .cardSkill > span:not(.coachBadge){flex: 1 1 0%;}
+:where(.gcScope) .cardSkill em{display: block; font-size: 11px; font-weight: 800; font-style: normal; margin-top: 2px;}
+:where(.gcScope) .cardSkill strong{white-space: nowrap; color: rgb(7, 81, 60); font-size: 12px;}
+:where(.gcScope) .cardSkill.enabled{background: linear-gradient(90deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.125)); border-radius: 0px 0px 6px 6px;}
+:where(.gcScope) .coachBadge{flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid rgb(255, 244, 179); border-radius: 50%; background: radial-gradient(rgb(101, 119, 170), rgb(20, 38, 77)); box-shadow: rgb(107, 76, 32) 0px 0px 0px 1px;}
+:where(.gcScope) .coachBadge.epic{background: radial-gradient(rgb(230, 172, 255), rgb(104, 53, 173));}
+:where(.gcScope) .coachBadge.legendary{background: radial-gradient(rgb(255, 242, 173), rgb(196, 104, 12));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow) button{letter-spacing: inherit; text-shadow: none;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow) :is(.gc-content,#_) small{font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 0.8em; color: inherit; margin: 0px;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow) .ic{object-fit: contain; filter: none;}
+:where(.gcScope) .pet.evolved{background-size: contain; background-position: center center;}
+:where(.gcScope) .hatchStage .cardWindow .hatchArt:has(.evolved){width: 202px !important; height: 140px !important;}
+:where(.gcScope) .hatchStage .cardWindow .hatchArt .evolved{inset: 0px; width: 100%; height: 100%;}
+:where(.gcScope) .hatchStage .type3 .cardWindow .hatchArt:has(.evolved){transform: translateY(-10px); width: 213px !important; height: 168px !important;}
+:where(.gcScope) .foilFrame .arrival{--x: 50%; --y: 48%; --beam: 50%; --shine: .5; --gloss: linear-gradient(115deg,transparent 35%,#fff2 42%,#fffb 49%,#fff3 51%,transparent 58%) var(--beam) 50% / 320% 100%; --rainbow: linear-gradient(117deg,#fea1fd,#6f7eff 9%,#32e8ff 15%,#53ffc4 21%,#fffe72 26%,#ffa162 33%,#ff70cd 40%,#9e87ff 46%,#56ddff 53%,#72ffd3 60%,#fff592 67%,#ffa653 73%,#ff7eb9 81%,#9b73ff 88%,#8befff 95%,#fff4bd) var(--x) var(--y) / 215% 150%; --grain: linear-gradient(128deg,#fff2,transparent 42%,#fff2); --star: polygon(50% 0,59% 35%,67% 43%,100% 50%,66% 58%,58% 66%,50% 100%,41% 65%,33% 57%,0 50%,34% 43%,42% 34%); transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); filter: none; box-shadow: rgb(255, 239, 153) 0px 0px 0px 2px inset, rgba(1, 7, 30, 0.533) 0px 14px 20px, rgb(8, 18, 43) 0px 0px 0px 1px;}
+:where(.gcScope) .foilFrame .cardSkill{text-align: left;}
+:where(.gcScope) .foilFrame .arrival:not(.type0) .cardWindow::before{background: linear-gradient(165deg, rgba(5, 23, 82, 0.55), rgba(34, 222, 211, 0.204) 55%, rgba(3, 36, 71, 0.81)), url("img/card/route-valley.webp") center 26% / 100% auto;}
+:where(.gcScope) .foilFrame .cardWindow .hatchArt{z-index: 2;}
+:where(.gcScope) .foilFrame .cardWindow .pet{filter: drop-shadow(rgba(21, 20, 46, 0.376) 0px 2px 1px);}
+:where(.gcScope) .foilFrame .glaze,:where(.gcScope) .sparkfield,:where(.gcScope) .foilSheen,:where(.gcScope) .foilGems,:where(.gcScope) .glass,:where(.gcScope) .corners{position: absolute; inset: 0px; pointer-events: none; overflow: hidden; border-radius: inherit;}
+:where(.gcScope) .foilFrame .glaze{background: var(--gloss),radial-gradient(ellipse at var(--x) var(--y),#ffffff45,#7fe8ff1c 24%,transparent 52%),linear-gradient(122deg,#0084dd8a,#78ffe7bb,#4a4fff42,#fc92ff9a,#388eff95,#33efec91) var(--x) var(--y)/230% 195%; mix-blend-mode: screen;}
+:where(.gcScope) .foilFrame .sparkfield{z-index: 1; width: 100%; height: 100%;}
+:where(.gcScope) .type1 .cardWindow::before{filter: saturate(0.74) brightness(0.65);}
+:where(.gcScope) .type1 .cardWindow .pet,:where(.gcScope) .type2 .cardWindow .pet{filter: drop-shadow(rgb(19, 21, 71) 0px 1px 1px) drop-shadow(rgba(255, 255, 225, 0.65) 0px 0px 3px);}
+:where(.gcScope) .type1 .cardRibbon{background: linear-gradient(104deg,#8bace6,#f9ffff,#9ff8ff,#faf7ff,#9f81e7) var(--x) 0/135% auto; border-color: rgb(68, 81, 105);}
+:where(.gcScope) .foilFrame .type2{border-color: rgb(169, 233, 255); background: var(--gloss),var(--grain),var(--rainbow); box-shadow: rgba(255, 255, 255, 0.6) 0px 0px 0px 2px inset, rgba(126, 199, 255, 0.36) 0px 0px 15px, rgba(3, 9, 43, 0.61) 0px 14px 20px;}
+:where(.gcScope) .foilFrame .type2::before{background: linear-gradient(#ffffff87,#fffffff2 49%,#ffffff92),var(--rainbow); box-shadow: rgb(48, 35, 94) 0px 0px 0px 1px, rgba(97, 74, 175, 0.37) 0px 0px 9px inset;}
+:where(.gcScope) .foilFrame .type2 .cardWindow{background: linear-gradient(#ffffff20,#ffffff20) padding-box,var(--rainbow) border-box;}
+:where(.gcScope) .foilFrame .type2 .cardWindow::before{filter: brightness(0.9) saturate(0.5);}
+:where(.gcScope) .foilFrame .type2 .glaze{background: var(--grain),var(--rainbow); mix-blend-mode: normal; opacity: 0.72;}
+:where(.gcScope) .foilFrame .type2 .foilSheen{background: var(--gloss),radial-gradient(ellipse at var(--x) var(--y),#fff6,transparent 52%); z-index: 3; mix-blend-mode: screen; opacity: 0.55;}
+:where(.gcScope) .foilFrame .type2 .cardRibbon{background: linear-gradient(white, rgb(255, 234, 255)) padding-box; border-color: rgb(115, 100, 158); color: rgb(32, 27, 80);}
+:where(.gcScope) .foilFrame .type2 .sparkfield{z-index: 2;}
+:where(.gcScope) .foilFrame .type3{--metal: linear-gradient(125deg,#fff294,#ffb21e,#fffcc0,#a7510b,#ffe350,#fffa9a,#ff9e00,#fff3a1) var(--beam) 0/175% 100%; border: 2px solid rgb(255, 242, 173); background: var(--metal); box-shadow: rgb(255, 233, 121) 0px 0px 0px 2px inset, rgb(134, 69, 13) 0px 0px 0px 1px, rgba(255, 170, 37, 0.5) 0px 0px 24px, rgba(3, 9, 43, 0.61) 0px 16px 20px; color: rgb(255, 244, 191); grid-template-rows: 37px 176px 24px 43px 44px;}
+:where(.gcScope) .foilFrame .type3::before{inset: 6px; background: linear-gradient(rgba(13, 30, 60, 0.93), rgba(13, 54, 85, 0.275) 18%, rgba(5, 46, 65, 0.35) 52%, rgba(5, 22, 55, 0.93) 78%, rgba(12, 19, 50, 0.97)), url("img/card/route-valley.webp") center center / cover; box-shadow: rgb(118, 55, 8) 0px 0px 0px 1px, rgb(255, 236, 138) 0px 0px 0px 2px inset;}
+:where(.gcScope) .foilFrame .type3 .cardWindow{position: static; isolation: auto; overflow: visible; grid-template-rows: 176px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; box-shadow: none;}
+:where(.gcScope) .foilFrame .type3 .cardWindow::before,:where(.gcScope) .foilFrame .type3 .cardWindow::after{display: none;}
+:where(.gcScope) .foilFrame .type3 .cardWindow .hatchArt{transform: translate(-1px, -6px);}
+:where(.gcScope) .foilFrame .type3 .cardWindow .pet{filter: drop-shadow(rgba(23, 34, 48, 0.667) 0px 4px 2px) drop-shadow(rgb(253, 255, 163) 0px 0px 3px) drop-shadow(rgb(106, 251, 249) 0px 0px 5px);}
+:where(.gcScope) .foilFrame .type3 .glass{z-index: -1; inset: 8px; clip-path: polygon(0px 0px, 100% 0px, 100% 72%, 0px 72%); background: radial-gradient(ellipse at var(--x) var(--y),#e6fff5ab,transparent 57%),linear-gradient(#0c276c,transparent 26%,#09597432 60%,#071533);}
+:where(.gcScope) .foilFrame .type3 .glass::after{content: ""; position: absolute; inset: 0px; background: linear-gradient(rgba(2, 26, 66, 0.62), transparent 19%, transparent 57%, rgb(5, 18, 46) 72%);}
+:where(.gcScope) .foilFrame .type3 .foilGems{width: 100%; height: 100%;}
+:where(.gcScope) .foilFrame .type3 .glaze{background: var(--gloss),var(--rainbow); mix-blend-mode: overlay; opacity: 0.69;}
+:where(.gcScope) .foilFrame .type3 .foilSheen{inset: 0px; z-index: 4; background: var(--gloss); opacity: 0.31;}
+:where(.gcScope) .foilFrame .type3 .cardTitle,:where(.gcScope) .foilFrame .type3 .cardRibbon,:where(.gcScope) .foilFrame .type3 .cardAttack,:where(.gcScope) .foilFrame .type3 .cardSkill{position: relative; z-index: 3;}
+:where(.gcScope) .foilFrame .type3 .cardTitle{padding: 0px 4px 5px; text-shadow: rgb(6, 9, 36) 0px 2px 2px, rgb(0, 20, 55) 0px 0px 5px;}
+:where(.gcScope) .foilFrame .type3 .cardHp{color: rgb(255, 255, 255);}
+:where(.gcScope) .foilFrame .type3 .cardRibbon{margin-inline: -3px; clip-path: polygon(0px 50%, 5% 0px, 95% 0px, 100% 50%, 95% 100%, 5% 100%); background: var(--metal); color: rgb(44, 28, 16); padding-inline: 14px; border-color: rgb(255, 223, 83);}
+:where(.gcScope) .foilFrame .type3 .cardAttack{color: rgb(255, 255, 255); text-shadow: rgb(10, 16, 52) 0px 1px 3px;}
+:where(.gcScope) .foilFrame .type3 .cardAttack strong{color: rgb(255, 223, 113);}
+:where(.gcScope) .foilFrame .type3 .cardSkill{color: rgb(255, 247, 223); border-color: rgb(221, 189, 114);}
+:where(.gcScope) .foilFrame .type3 .corners{inset: 3px; z-index: 5;}
+:where(.gcScope) .corners i{position: absolute; width: 23px; height: 23px; background: linear-gradient(145deg, rgb(255, 245, 164), rgb(238, 159, 41) 35%, rgb(255, 252, 189) 49%, rgb(203, 114, 16) 69%); clip-path: polygon(0px 0px, 100% 0px, 28% 28%, 0px 100%); border-radius: 9px 0px 0px;}
+:where(.gcScope) .corners i:nth-child(1){top: 0px; left: 0px;}
+:where(.gcScope) .corners i:nth-child(2){top: 0px; right: 0px; rotate: 90deg;}
+:where(.gcScope) .corners i:nth-child(3){bottom: 0px; right: 0px; rotate: 180deg;}
+:where(.gcScope) .corners i:nth-child(4){bottom: 0px; left: 0px; rotate: 270deg;}
+:where(.gcScope) .foilFrame .arrival{pointer-events: auto; touch-action: none; cursor: grab; overflow: hidden; backface-visibility: hidden;}
+:where(.gcScope) .foilFrame .arrival:active{cursor: grabbing;}
+:where(.gcScope) .foilFrame .arrival img{-webkit-user-drag: none;}
+:where(.gcScope) .foilFrame :is(.glaze, .foilSheen){background-repeat: no-repeat;}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .upgradePreview .arrival{text-shadow: none;}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_) .upgradePreview .cardAttack .ic{width: 30px; height: 30px;}
+:where(.gcScope) .foilFrame .type3 .cardTitle,:where(.gcScope) .foilFrame .type3 .cardSkill strong{color: rgb(255, 255, 255);}
+:where(.gcScope) .foilFrame .type3 .cardSkill{color: rgb(255, 247, 223); border-color: rgb(221, 189, 114);}
+:where(.gcScope) .foilFrame .type3 .cardSkill.enabled{background: rgba(25, 52, 97, 0.533);}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-panel,#_).routeWindow .evoStage .cardAttack .ic{width: 30px; height: 30px;}
+:where(.gcScope) .gearImg{display: inline-block; object-fit: contain; pointer-events: none; vertical-align: middle;}
+:where(.gcScope) .coachBadge{--inlay: #248bdc; --shade: #0b3667; position: relative; border-radius: 23%; background: repeating-conic-gradient(from 12deg,#fff1 0 10deg,transparent 10deg 25deg) padding-box,
+ radial-gradient(var(--inlay) 10%,var(--shade) 90%) padding-box,
+ linear-gradient(140deg,#fff5be,#ffbc16 45%,#fffac9 54%,#b26509 85%,#ffca33) border-box; border: 2px solid transparent; box-shadow: rgb(79, 44, 19) 0px 0px 0px 1.4px, rgb(73, 40, 16) 0px 0px 0px 1.4px inset, rgba(8, 14, 62, 0.39) 0px 2px 0px; aspect-ratio: 1 / 1;}
+:where(.gcScope) .coachBadge.legendary,:where(.gcScope) .coachBadge.epic{background: repeating-conic-gradient(from 12deg,#fff1 0 10deg,transparent 10deg 25deg) padding-box,radial-gradient(var(--inlay),var(--shade)) padding-box,linear-gradient(145deg,#fffbc7,#f49c14,#fff8bf,#b86704) border-box;}
+:where(.gcScope) .coachBadge.epic{--inlay: #b658f7; --shade: #45218a;}
+:where(.gcScope) .coachBadge.legendary{--inlay: #ffcf36; --shade: #cc420a;}
+:where(.gcScope) .coachBadge > .gearImg{position: absolute; width: 94%; height: 94%; top: 3%; left: 3%; filter: drop-shadow(rgba(17, 10, 53, 0.65) 0px 1px 1px);}
+:where(.gcScope) :is(.gc-game,#_) .coachBadge > small{position: absolute; bottom: -15%; left: 50%; translate: -50%; z-index: 1; white-space: nowrap; font: 1000 9px / 1.12 Nunito, sans-serif; letter-spacing: -0.2px; background: rgb(21, 36, 78); border-radius: 5px; border: 1px solid rgb(57, 215, 194); padding: 0px 2px; text-shadow: none; -webkit-text-stroke: 0px; color: rgb(255, 255, 255) !important;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled{align-self: center; height: 45px; gap: 4px; padding: 3px 4px 5px; border-radius: 8px; border: 1.5px solid rgb(13, 167, 141); background: linear-gradient(115deg, rgb(244, 255, 222), rgb(204, 247, 230)); box-shadow: rgba(255, 255, 255, 0.6) 0px 0px 0px 2px inset; color: rgb(17, 34, 73);}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled > span:not(.coachBadge){min-width: 0px; line-height: 1.02; font-size: 11.5px;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled em{color: rgb(17, 87, 83); font-size: 10.25px;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled strong{color: rgb(8, 89, 62); font-size: 11px;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled .coachBadge{width: 31px; height: 31px;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled .coachBadge small{font-size: 8px;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled :is(b, em){text-wrap: balance; overflow-wrap: anywhere;}
+:where(.gcScope) :is(.gc-game,#_) .cardSkill.enabled *{text-shadow: none; -webkit-text-stroke: 0px;}
+:where(.gcScope) .wornGear{position: absolute; z-index: 4; pointer-events: none; translate: -50% -50%; width: 18%; height: auto; filter: drop-shadow(rgba(48, 19, 8, 0.79) 0px 1px 1px); rotate: 8deg;}
+:where(.gcScope) .hatchArt:has(.evolved) .wornGear{height: 19%; width: auto;}
+:where(.gcScope) .hatchArt:has(.wornGear){container-type: size;}
+:where(.gcScope) .arenaArt{position: relative; display: block; flex: 0 0 auto; aspect-ratio: 1 / 1; width: 9cqw; pointer-events: none;}
+:where(.gcScope) :is(.gc-game,#_) .arenaArt .pet{position: absolute; left: var(--ax); top: var(--ay); width: var(--aw); height: var(--aw); margin: 0px; background: var(--pet) 0 0/400% 200% no-repeat; animation: auto ease 0s 1 normal none running none; transform: none;}
+:where(.gcScope) :is(.gc-game,#_) .arenaArt .pet.evolved{background-position: center center; background-size: contain;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).pageView.routeWindow) :is(.filter button, .catalog button, .guideGrid button, .evoCell){margin: 0px; font-family: Nunito, sans-serif; letter-spacing: -0.025em; min-width: 0px; color: rgb(255, 255, 255);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).pageView.routeWindow) .tc b,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).pageView.routeWindow) .evoCell strong{font-weight: 1000;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell{display: block; width: 100%; padding: 0px; border: 0px; background: none; box-shadow: none; text-align: left; text-shadow: none;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc{box-sizing: border-box; font-family: Nunito, sans-serif; text-align: left; text-shadow: none; letter-spacing: -0.025em;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc{width: 100%; position: relative; aspect-ratio: 5 / 7; border-radius: 9% / 6.5%; background: linear-gradient(135deg, rgb(255, 185, 43), rgb(255, 246, 172) 23%, rgb(248, 172, 47) 43%, rgb(255, 245, 155) 76%, rgb(246, 162, 14)); padding: 4.4%; box-shadow: rgb(8, 14, 33) 0px 0px 0px 1.7px, rgb(7, 14, 36) 0px 0.952cqw, rgba(6, 16, 38, 0.61) 0px 1.429cqw 1.905cqw, rgb(255, 247, 183) 0px 0px 0px 1.5px inset; display: block; container-type: inline-size; isolation: isolate; color: rgb(38, 29, 47);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .inner{position: absolute; inset: 3.2% 4.3%; display: flex; flex-direction: column; border-radius: 5.4% / 3.8%; background: linear-gradient(125deg,#fffcf6,var(--tint) 230%); border: 1px solid rgb(104, 59, 34); overflow: hidden; padding: 0px 3cqw 1cqw; font-size: 10cqw; font-weight: 1000; letter-spacing: -0.35px;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .name,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .skill,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .power,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .hp{display: flex; align-items: center; justify-content: space-between; gap: 1cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .name{height: 14%; white-space: nowrap; font-size: 10.4cqw; line-height: 1;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .name b{overflow: hidden; letter-spacing: -0.4px; text-overflow: ellipsis;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .hp{color: rgb(168, 24, 57); font-size: 9.2cqw; flex: 0 0 auto;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .window{position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; width: 100%; height: 53%; border: 1.5cqw solid rgb(128, 96, 55); border-radius: 3cqw; background: linear-gradient(rgba(164, 221, 255, 0.467), rgba(253, 239, 131, 0.2)), url("img/card/route-valley.webp") center 44% / cover;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .window::before{content: ""; position: absolute; bottom: 3%; height: 13%; left: 10%; width: 80%; background: radial-gradient(rgba(10, 24, 9, 0.6), transparent 70%);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .arenaArt{width: 65cqw; filter: drop-shadow(rgba(5, 9, 24, 0.4) 0px 1cqw 1.1cqw);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag{font-size: 7.8cqw; height: 10%; background: linear-gradient(90deg, rgba(167, 130, 84, 0.68), rgb(255, 250, 217), rgba(184, 155, 107, 0.6)); padding: 0px 2cqw; margin: 0px; border-block: 1px solid rgba(112, 83, 51, 0.4);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag b{display: flex; gap: 2cqw; align-items: center;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag b::before{content: ""; background: var(--tint); height: 5cqw; width: 5cqw; rotate: 45deg; border: 0.6cqw solid rgb(9, 32, 65);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .power{font-size: 10.3cqw; height: 13%; padding-inline: 1cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .power img{height: 10cqw; width: 10cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .power span{display: flex; align-items: center; gap: 1cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .skill{height: 10%; font-size: 7.6cqw; border-top: 1px solid rgba(50, 38, 21, 0.4); color: rgb(75, 58, 50); justify-content: flex-start; gap: 2cqw; font-weight: 900;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .skill .padlock{width: 8cqw; height: 8cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .spark{display: none; position: absolute; inset: 0px; z-index: 3; pointer-events: none; color: white; text-shadow: white 0px 0px 1.19cqw; font-size: 12cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .spark::before,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .spark::after{content: "✦"; position: absolute; left: 6%; top: 4%;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .spark::after{left: 78%; top: 63%; font-size: 15cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.holo .spark,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .spark{display: block;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.holo{background: linear-gradient(135deg, rgb(103, 250, 255), rgb(224, 253, 255) 18%, rgb(85, 203, 255), rgb(219, 161, 255), rgb(120, 246, 255) 66%, rgb(255, 255, 255), rgb(93, 73, 239)); box-shadow: rgb(8, 14, 33) 0px 0px 0px 1.7px, rgb(7, 14, 36) 0px 0.952cqw, rgba(74, 206, 255, 0.85) 0px 0px 2.143cqw, rgb(255, 255, 255) 0px 0px 0px 1px inset;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.holo .window{background: radial-gradient(at 50% 80%, rgba(138, 255, 174, 0.467), rgba(21, 121, 159, 0.44)), repeating-conic-gradient(from -12deg at 50% 72%, rgba(255, 255, 255, 0.2) 0deg, rgba(255, 255, 255, 0.2) 10deg, transparent 11deg, transparent 25deg), linear-gradient(125deg, rgb(52, 55, 185), rgb(80, 230, 255), rgb(153, 255, 182), rgb(173, 110, 255), rgb(37, 101, 205));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.holo .window::after{content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(115deg, transparent 15%, rgba(255, 255, 255, 0.4) 24%, transparent 36%, transparent 63%, rgba(223, 255, 237, 0.45) 77%, transparent 83%); mix-blend-mode: screen;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.holo .inner{background: linear-gradient(145deg, rgb(190, 239, 255), rgb(251, 253, 255), rgb(222, 208, 255), rgb(152, 236, 255)); border-color: rgb(28, 82, 125);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.stage2.holo,:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.stage3.holo{background: linear-gradient(135deg, rgb(148, 252, 252), rgb(255, 135, 218), rgb(255, 233, 110), rgb(104, 255, 248), rgb(180, 135, 255), rgb(254, 246, 156));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.stage2.holo .window{background: linear-gradient(125deg, rgb(84, 66, 190), rgb(10, 203, 217), rgb(160, 235, 173), rgb(255, 232, 107), rgb(252, 113, 154), rgb(139, 87, 225));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.stage3.holo .inner{background: repeating-conic-gradient(from 10deg at 30% 40%, rgba(255, 255, 255, 0.314) 0deg, rgba(255, 255, 255, 0.314) 18deg, rgba(255, 255, 255, 0.133) 20deg, rgba(255, 255, 255, 0.133) 45deg), linear-gradient(135deg, rgb(255, 244, 156), rgb(255, 160, 230), rgb(148, 239, 255), rgb(255, 226, 153));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.stage3.holo .window{background: radial-gradient(rgba(255, 255, 255, 0.533), transparent 70%), linear-gradient(145deg, rgb(254, 80, 123), rgb(89, 38, 197), rgb(8, 209, 239), rgb(250, 174, 36)); border-color: rgb(114, 49, 140);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evolutions .tc{pointer-events: none;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell{text-align: center; position: relative; font-size: 2.857cqw; line-height: 1.15; letter-spacing: -0.2px;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell > strong{display: block; margin: 1.905cqw 0px 2px; color: rgb(255, 255, 255); line-height: 1.1;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell > small{display: block; color: rgb(183, 210, 255); font-size: 2.381cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell[aria-pressed="true"] .tc{outline: 3px solid rgb(255, 230, 85); outline-offset: 1px;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell[aria-pressed="true"] strong{color: rgb(255, 228, 88);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret{background: linear-gradient(125deg, rgb(145, 255, 250), rgb(123, 197, 250), rgb(251, 177, 255), rgb(255, 189, 76), rgb(211, 255, 139), rgb(78, 234, 241));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .inner{display: grid; place-items: center; background: repeating-conic-gradient(rgba(255, 255, 255, 0.067) 0deg, rgba(255, 255, 255, 0.067) 10deg, transparent 12deg, transparent 24deg), linear-gradient(115deg, rgb(33, 21, 104), rgb(53, 88, 175), rgb(9, 214, 214), rgb(132, 84, 204), rgb(237, 128, 247), rgb(255, 169, 97)); border: 1px solid rgb(23, 11, 63);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret.stage1 .inner{background: repeating-conic-gradient(from -12deg at 50% 72%, rgba(255, 255, 255, 0.2) 0deg, rgba(255, 255, 255, 0.2) 10deg, transparent 11deg, transparent 25deg), linear-gradient(125deg, rgb(52, 55, 185), rgb(80, 230, 255), rgb(153, 255, 182), rgb(173, 110, 255), rgb(37, 101, 205));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret.stage3 .inner{background: repeating-conic-gradient(from 10deg at 30% 40%, rgba(255, 255, 255, 0.196) 0deg, rgba(255, 255, 255, 0.196) 18deg, rgba(27, 19, 38, 0.153) 20deg, rgba(27, 19, 38, 0.153) 45deg), linear-gradient(145deg, rgb(255, 219, 93), rgb(250, 80, 126), rgb(80, 23, 191), rgb(53, 220, 250), rgb(91, 250, 178), rgb(255, 181, 9));}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .inner::before{content: ""; position: absolute; width: 60%; aspect-ratio: 1 / 1; border: 1.7cqw solid rgba(255, 255, 255, 0.867); box-shadow: rgba(50, 0, 99, 0.533) 0px 0px 0px 3cqw, rgba(255, 255, 255, 0.467) 0px 0px 4.286cqw 0.952cqw; rotate: 45deg; border-radius: 12%; background: rgba(21, 13, 75, 0.61);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .inner .padlock{width: 31cqw; height: 38cqw; z-index: 2;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .inner::after{content: ""; position: absolute; inset: 0px; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.667), transparent 46%, transparent 52%, rgba(255, 255, 255, 0.333) 57%, transparent 60%) 0% 0% / 210% 100%; animation: 4s ease-in-out 0s infinite alternate none running guideSheen;}
+@media (prefers-reduced-motion: reduce){:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc.secret .inner::after{animation: auto ease 0s 1 normal none running none;}}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .guideGrid .tc{aspect-ratio: 0.785 / 1;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .guideGrid .tc .window .arenaArt{width: 57cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .arenaArt .pet{image-rendering: auto;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag{font-size: 7.1cqw; letter-spacing: -0.025em;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag b{gap: 1cqw; min-width: 0px; white-space: nowrap; overflow: hidden;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag b::before{flex: 0 0 auto;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .tag span{white-space: nowrap;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .name{font-size: 9.7cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .name b{white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .tc .power{font-size: 9.6cqw;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell{font-size: 2.9cqw; text-align: center;}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.pageView:is([data-page="book"], [data-page="species"])) .evoCell small{font: 900 2.45cqw / 1.15 Nunito; color: rgb(183, 210, 255); letter-spacing: -0.02em;}
+:where(.gcScope) :is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).pageView[data-page="book"] .guideGrid .tc :is(.power, .skill, .tag, .hp){font-size: max(12px, 8.6cqw);}
+:where(.gcScope) :is(:is(.gc-game,#_) :is(.gc-scrim,#_) :is(.gc-panel,#_).routeWindow.dialogPanel)[data-page="slot"] .upgradePreview .arrival{box-shadow: rgba(21, 43, 80, 0.22) 0px 4px 9px, rgba(21, 43, 80, 0.667) 0px 1px 2px;}
+:where(.gcScope) .padlock,:where(.gcScope) .padlock > *{position: absolute;}
+:where(.gcScope) .padlock{width: 78px; height: 78px; filter: drop-shadow(rgba(3, 35, 88, 0.533) 0px 3px 3px);}
+:where(.gcScope) .padlock > *{inset: 0px; background: url("img/card/route-kilit.webp") center center / contain;}
+@keyframes vjEmber { 0%, 100% { opacity: 0; transform: translateY(10px) scale(0.3); } 45% { opacity: 1; transform: translateY(0px); } 90% { opacity: 0; transform: translateY(-18px) scale(0.55); } }
+@keyframes vjGlow { 0% { opacity: 0.45; transform: scale(1.2) rotate(-7deg); } 100% { opacity: 1; transform: scale(1.2) rotate(7deg); } }
+@keyframes guideSheen { 100% { background-position: 100% 0px; } }
+
 /* Packwild Wiki. Same look as the game's panels: navy ground, blue ribbon, Nunito. Phone first; the side menu appears from 960px. */
 @font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2) format('woff2');font-weight:200 1000;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0}
@@ -203,3 +474,63 @@ mark{background:#1c6fc9;color:#fff;border-radius:4px;padding:0 1px}
 @media (prefers-reduced-motion:reduce){.flash{animation:none;outline:3px solid var(--blue2)}}
 .art img.small{height:46px;width:46px;object-fit:contain;margin:0;float:left;margin-right:12px;border-radius:0}
 .art h2{clear:both}
+
+/* Game cards, wiki side. The game's own card styles are generated at the top of site/wiki.css by tools/cardkit.cjs;
+   these rules only lay the cards out on the page, port the two slot-row rules the game uses on a tappable row, and keep the
+   user's look rules: no yellow frames (a chosen card is marked by dimming the others and a soft glow). */
+.gcScope h1{display:contents}
+.gcScope .gc-content{container-type:inline-size}
+.bigSlot{margin:0 auto}
+.gcBig .upgradePreview{display:grid;place-items:center;padding:12px 0 14px;background:radial-gradient(ellipse closest-side,#6aafff99,transparent)}
+.gcBig .hatchStage{display:grid;place-items:center;width:252px;height:352px;zoom:1.1}
+@media (min-width:375px){.gcBig .hatchStage{zoom:1.24}}
+@media (min-width:960px){.gcBig .hatchStage{zoom:1.18}}
+.gcScope .cardSkill{position:relative}
+.gcScope .cardSkill u{text-decoration:none;font-size:20px} /* route.css .cardSkill u */
+.gcScope .gc-game .cardSkill.enabled u{font-size:16px} /* equipment.css #game .cardSkill.enabled u */
+.slotTap{position:absolute;inset:-4px -6px;z-index:6;border-radius:9px;cursor:pointer}
+.gcScope .slotTap:focus-visible,.gcScope .evoCell:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.stripH{font-size:17px;margin:14px 0 8px}
+.gcStrip .evolutions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gcScope .evoCell{min-height:44px;transition:opacity .15s,filter .15s}
+.gcScope .evoCell .tc{transition:filter .15s}
+.gcScope .evoCell[aria-pressed=false]{opacity:.55;filter:saturate(.55)}
+.gcScope .evoCell[aria-pressed=true] .tc{outline:none!important;filter:drop-shadow(0 0 7px #8fd3ffcc)}
+.gcScope .evoCell[aria-pressed=true] strong{color:#fff!important}
+.gcStrip .evoCell>strong{font-size:13px}
+.gcStrip .evoCell>small{font-size:11.5px;font-weight:800;line-height:1.2}
+.cardNote{color:var(--dim);font-size:14.5px;margin:12px 0 0}
+.albumGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:560px){.albumGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}}
+.tcLink{display:block;border-radius:9%/6.5%;text-decoration:none}
+.tcLink:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.gearLv{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+.gearLv span{font-weight:800;margin-right:auto}
+.gearLv button{width:46px;height:46px;border:0;border-radius:13px;background:var(--panel2);font-weight:900;font-size:22px;line-height:1}
+.gearLv output{font-size:19px;font-weight:900;min-width:76px;text-align:center}
+@media (prefers-reduced-motion:reduce){.gcScope .evoCell,.gcScope .evoCell .tc{transition:none}.gcScope *,.gcScope *:before,.gcScope *:after{animation:none!important}}
+
+/* item picker behind the card's slot row */
+.pick{width:min(560px,100vw);max-height:min(88vh,900px);margin:auto auto 0;padding:0 14px 18px;border:0;border-radius:20px 20px 0 0;background:var(--ground);color:var(--ink);overscroll-behavior:contain}
+.pick::backdrop{background:#020818b3}
+@media (min-width:700px){.pick{margin:auto;border-radius:20px}}
+.pickHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;margin:0 -14px;padding:12px 14px 8px;background:var(--ground)}
+.pickHead h2{font-size:20px;margin-right:auto}
+.pickX{width:44px;height:44px;border:0;border-radius:12px;background:var(--panel2);font-size:26px;line-height:1}
+.pickRule{color:var(--dim);font-size:14.5px;margin:0 0 6px}
+.pickNone{width:100%;min-height:46px;margin:8px 0 4px;border:0;border-radius:13px;background:var(--panel2);font-weight:800}
+.pickNone:disabled{opacity:.45;cursor:default}
+.pick h3{display:flex;align-items:center;gap:8px;font-size:16px;margin:16px 0 8px}
+.pick h3:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #ffffff59}
+.pickList{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pickList li{display:flex;gap:6px}
+.pickList button{flex:1;min-width:0;display:flex;align-items:center;gap:11px;min-height:58px;padding:7px 10px;border:0;border-radius:var(--r);background:var(--panel);text-align:left;transition:opacity .15s,box-shadow .15s}
+.pickList .coachBadge{width:42px;height:42px}
+.pn{flex:1;min-width:0;line-height:1.25}
+.pn b{display:block;font-weight:800}
+.pn small{display:block;color:var(--dim);font-size:13.5px;font-weight:600}
+.pickList strong{flex:none;color:var(--leaf);font-weight:900;font-size:15px;white-space:nowrap}
+.pickList a{flex:none;display:grid;place-items:center;width:44px;border-radius:var(--r);background:var(--panel);color:var(--ink);font-size:22px;font-weight:900;text-decoration:none}
+.pick.has .pickList button[aria-pressed=false]{opacity:.62}
+.pickList button[aria-pressed=true]{background:var(--panel2);box-shadow:0 0 0 1.5px #8fd3ff88,0 0 14px #5fb8ff66}
+@media (prefers-reduced-motion:reduce){.pickList button{transition:none}}

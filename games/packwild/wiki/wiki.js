@@ -10,13 +10,21 @@ const words={
   suggest:'Bunları deneyebilirsin',related:'İlgili konular',updated:(d,v)=>'Oyun sürümü '+v+' · Güncelleme: '+d,privacy:'Gizlilik',site:'Daybeam Games',seeAll:'Listenin tamamı',how:'Nasıl çalışır',
   luck:'Şans seviyen',chance:'Bu kartın çıkma şansı',never:'Bu Şans seviyesinde çıkmaz.',from:n=>'Şans '+n+' seviyesinden itibaren çıkar.',one:n=>'Yaklaşık '+n+' pakette 1',avg:'Ortalama değerdir, garanti değildir. Şapkan ve şans iksirin dahil değildir.',
   sameTier:(n,t)=>t+' sınıfında '+n+' yaratık var, hepsinin şansı eşittir.',event:'Etkinlik yaratığıdır, paketten çıkmaz.',less:'Azalt',more:'Artır',lv:'Sv. ',kinds:{page:'Konu',sec:'Bölüm',faq:'Soru'},
-  load:'Sayfa yüklenemedi. Bağlantını kontrol edip yeniden dene.',retry:'Yeniden dene',missing:'Bu sayfa bulunamadı.',skip:'İçeriğe geç',other:'English',langBtn:'EN',allTypes:'Bütün yerler'},
+  load:'Sayfa yüklenemedi. Bağlantını kontrol edip yeniden dene.',retry:'Yeniden dene',missing:'Bu sayfa bulunamadı.',skip:'İçeriğe geç',other:'English',langBtn:'EN',allTypes:'Bütün yerler',
+  cardNote:'Kart, oyundaki kartın aynısıdır: yaratığın kendi gücü ve taktığın eşya. Alan Kartları ve takım bonusları dahil değildir.',
+  stages:'Evrim kartları',slot:'Eşya seç',slotOn:n=>n+' takılı. Değiştir',pickTitle:'Karta eşya tak',gearRule:'Her kart tek eşya taşır. Her eşya her karta takılır, ama bir eşya aynı anda yalnızca bir kartta durur.',
+  gearHow:'Kart Ekipmanı nasıl çalışır',gearLv:'Eşya seviyesi',remove:'Eşyayı çıkar',close:'Kapat',about:n=>n+' sayfası',onCard:'Kartta görünüşü',
+  example:n=>n+' bu eşyayı takınca. Seviyeyi değiştirip bonusun nasıl büyüdüğüne bak.',tryOn:'Bu eşyayı yaratık kartlarında dene'},
  en:{home:'Home',topics:'Topics',creatures:'Creatures',search:'Search',ph:'Search: luck, coal, creature name',popular:'Popular questions',lists:'Lists',open:'Unlocks',all:'All',
   sorts:{def:'By rarity',name:'By name',pow:'Strongest first'},results:n=>n+(n===1?' result':' results'),clear:'Clear filters',none:'No results.',tryIt:'Try a shorter word or browse the topics.',
   suggest:'You could try these',related:'Related topics',updated:(d,v)=>'Game version '+v+' · Updated '+d,privacy:'Privacy',site:'Daybeam Games',seeAll:'See the full list',how:'How it works',
   luck:'Your Luck level',chance:'Chance of this card',never:'Does not drop at this Luck level.',from:n=>'Drops from Luck '+n+'.',one:n=>'About 1 in '+n+' packs',avg:'This is an average, not a guarantee. Your hat and Luck potion are not included.',
   sameTier:(n,t)=>'There are '+n+' '+t+' creatures, all with the same chance.',event:'An event creature. It does not come from packs.',less:'Less',more:'More',lv:'Lv. ',kinds:{page:'Topic',sec:'Section',faq:'Question'},
-  load:'The page could not load. Check your connection and try again.',retry:'Try again',missing:'This page was not found.',skip:'Skip to content',other:'Türkçe',langBtn:'TR',allTypes:'All slots'}
+  load:'The page could not load. Check your connection and try again.',retry:'Try again',missing:'This page was not found.',skip:'Skip to content',other:'Türkçe',langBtn:'TR',allTypes:'All slots',
+  cardNote:'This is the game\'s card: the creature\'s own power and the item you put on. Field Cards and team bonuses are not included.',
+  stages:'Evolution cards',slot:'Choose an item',slotOn:n=>n+' equipped. Change',pickTitle:'Put an item on the card',gearRule:'A card holds one item. Every item fits every card, but an item sits on only one card at a time.',
+  gearHow:'How Card Gear works',gearLv:'Item level',remove:'Take the item off',close:'Close',about:n=>n+' page',onCard:'On a card',
+  example:n=>n+' wearing this item. Change the level to see the bonus grow.',tryOn:'Try this item on creature cards'}
 };
 const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const icons={home:svg('<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10"/>'),topics:svg('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'),
@@ -117,24 +125,120 @@ function luckBox(el){
   el.querySelector('.odds').innerHTML=o.map((v,i)=>'<li'+(v?'':' class="off"')+' style="--c:'+(i===10?'#6b7a96':D.colors[i])+'"><span>'+D.tiers[i]+'</span><span class="bar"><i style="width:'+(v?Math.max(1,v/top*100):0)+'%"'+(v?'':' hidden')+'></i></span><b>'+chance(v)+'</b></li>').join('')})
 }
 
+/* game cards: the markup of the game's card (hatch.js characterBoosterCard), album card (guide.js guideCard) and evolution strip.
+   Texts, numbers and positions come from the game (lists.cjs cards, cardWords); the styles are the game's own, read by tools/cardkit.cjs.
+   The wrappers copy the game's parent elements, so its selectors match. */
+const deck={gear:-1,lv:1};
+const scope=(page,cls,inner,html)=>'<div class="gcScope '+cls+'"><div class="gc-game"><div class="gc-scrim"><div class="gc-panel '+(page==='slot'?'dialogPanel':'pageView')+' routeWindow" data-page="'+page+'"><div class="gc-content">'+inner.replace('></',()=>'>'+html+'</')+'</div></div></div></div></div>';
+const nfs={},nf=o=>nfs[D.card.locale+JSON.stringify(o)]??=new Intl.NumberFormat(D.card.locale,o);
+// hatch.js hatchPower: compact from 1000 (app.js routeAmount), one decimal below
+const power=v=>v>=1000?nf({notation:'compact',maximumFractionDigits:1}).format(v).replace(/\s/g,''):nf({minimumFractionDigits:1,maximumFractionDigits:v>0&&v<.1?2:1}).format(v);
+const lvText=n=>D.card.lv.replace('{n}',n),gearOf=j=>D.lists['card-gear'].items[j],isEvent=x=>x.id===D.card.tanyeli;
+const pc=v=>+(v*100).toFixed(3)+'%';
+// The first idle frame, cut to its bounds, sits in the square where the game centres those bounds.
+function framed(x,lazy,size=1){
+ const [,l,t,r,b]=x.cd.sb,w=r-l,h=b-t,m=Math.max(w,h),o=(1-size)/2;
+ return '<img class="pet" src="'+x.img+'" alt=""'+(lazy?' loading="lazy" decoding="async"':'')+' style="left:'+pc(o+size*(m-w)/2/m)+';top:'+pc(o+size*(m-h)/2/m)+';width:'+pc(size*w/m)+';height:'+pc(size*h/m)+'">'
+}
+function picture(x,k,lazy,size){
+ const f=x.cd.st[k][4];
+ if(f>0)return '<img class="pet evolved" src="img/c/'+x.id+'-'+f+'.webp" alt=""'+(lazy?' loading="lazy" decoding="async"':'')+' style="object-fit:contain'+(size?';left:1%;top:1%;width:98%;height:98%':'')+'">';
+ if(f<0)return '<i class="pet '+(f===-1?'moonDrake':'sparkBadger')+'"></i>';
+ return framed(x,lazy,size)
+}
+// gear-effects.js wearGear, with the anchor the game computed for this card
+function worn(st,j){
+ if(j<0)return '';
+ const e=st[3],pos=st.length===8?'left:'+st[6]*e+'px;top:'+st[7]*e+'px':'left:calc(50% + min(100cqw,100cqh * '+st[6]+') * '+st[7]+');top:calc(50% + min(100cqh,100cqw / '+st[6]+') * '+st[8]+')';
+ return '<img class="wornGear" alt="" src="img/k/'+j+'.webp" style="'+pos+'">'
+}
+function badge(j,lv){const g=gearOf(j);return '<span class="coachBadge '+g.rar+'"><img alt="" class="gearImg" src="'+g.img+'">'+(lv?'<small>'+lvText(lv)+'</small>':'')+'</span>'}
+function gameCard(x,k,j,lv,tap,head){
+ const c=D.card,st=x.cd.st[k],ev=isEvent(x),g=j>=0?gearOf(j):null;
+ const item=g?badge(j,lv)+'<span><b>'+g.skill+'</b><em>'+g.name+'</em></span><strong>'+g.bt[lv-1]+c.dps+'</strong>':'<strong>＋</strong><span><b>'+c.skill+'</b><em>'+c.equip+'</em></span>';
+ return '<div class="arrival'+(ev?' vjPrint dawn'+k:'')+'" data-phase="'+k+'" style="--rim:'+D.colors[x.k]+'">'+(ev?c.dawn[k][0]:'')+
+  '<div class="cardTitle">'+(head?'<h1>':'')+'<b style="font-size:'+x.cd.fs+'px">'+x.name+'</b>'+(head?'</h1>':'')+'<span class="cardHp">'+c.hp+'<strong>'+st[0]+'</strong>'+c.heart+'</span></div>'+
+  '<div class="cardWindow">'+(ev?c.dawn[k][1]:'')+'<span class="hatchArt" style="width:'+st[3]+'px;height:'+st[3]+'px">'+picture(x,k)+worn(st,j)+'</span></div>'+
+  '<div class="cardRibbon"><span>'+lvText(1+20*k)+'</span><b>'+(ev?c.phases[k]:D.tiers[x.k])+'</b><span>#'+x.code+'</span></div>'+
+  '<div class="cardAttack"><img alt="" class="ic" src="'+c.fist+'"><b>'+c.dmg+'</b><strong>'+(g?power(st[2]*(1+g.b[lv-1])):st[1])+'</strong> '+c.per+'</div>'+
+  '<div class="cardSkill'+(g?' enabled':'')+'">'+item+(tap?'<u aria-hidden="true">›</u><button type="button" class="slotTap" aria-haspopup="dialog" aria-label="'+esc(g?w.slotOn(g.name):w.slot)+'"></button>':'')+'</div></div>'
+}
+const bigCard=(x,k,j,lv,tap,head)=>scope('slot','gcBig','<div class="upgradePreview"><div class="hatchStage evoStage foilFrame"></div></div>',gameCard(x,k,j,lv,tap,head));
+// evolution.js decorate: the foil layers and sparkles of the card, lit as the game first lights it (light(.44,.5,0,0))
+const seeded=seed=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+let starPath;
+function foil(card){
+ const k=+card.dataset.phase,lit=.44;
+ Object.entries({'--x':lit*100+'%','--y':'50%','--beam':123-146*lit+'%','--rx':'0deg','--ry':'0deg'}).forEach(([p,v])=>card.style.setProperty(p,v));
+ if(card.classList.contains('vjPrint'))return;
+ card.classList.add('type'+k);
+ if(!k)return;
+ if(k===3)card.insertAdjacentHTML('beforeend','<div class="glass">'+(D.card.gems?'<img alt="" class="foilGems" src="'+D.card.gems+'">':'')+'</div><div class="corners"><i></i><i></i><i></i><i></i></div>');
+ const bed=k===3?card.querySelector('.glass'):card.querySelector('.cardWindow');
+ bed.insertAdjacentHTML('beforeend','<div class="glaze"></div><canvas class="sparkfield" aria-hidden="true"></canvas>');
+ if(k>1)card.insertAdjacentHTML('beforeend','<div class="foilSheen"></div>');
+ const field=bed.querySelector('canvas'),rand=seeded(k*573),tints=['#fffdda','#adfeff','#ffe6ff','#c4fff6','#fff'],list=[];
+ for(let j=0;j<D.card.particles[k];j++){
+  const burst=j%7===0;let x=rand()*100,y=rand()*(k===3?75:100);
+  if(burst&&x>24&&x<76)x=x<50?x*.38:100-(100-x)*.38;
+  list.push({x,y,d:burst?7+rand()*12:rand()*3+.75,color:tints[j%5],phase:rand()*6.28,burst,square:j%4===0})
+ }
+ const wd=field.offsetWidth,ht=field.offsetHeight,scale=Math.min(3,(devicePixelRatio||1)*1.25),ctx=field.getContext('2d');
+ if(!wd||!ht||!ctx)return;
+ field.width=Math.round(wd*scale);field.height=Math.round(ht*scale);ctx.scale(scale,scale);
+ starPath??=new Path2D('M0 -50L9 -15L17 -7L50 0L16 8L8 16L0 50L-9 15L-17 7L-50 0L-16 -7L-8 -16Z');
+ for(const a of list){
+  const glint=(1+Math.cos(a.phase+a.x*.065+lit*8))/2,r=a.d/2;
+  ctx.save();ctx.translate(wd*a.x/100+r,ht*a.y/100+r);ctx.globalAlpha=.12+.88*glint**2;ctx.fillStyle=a.burst?'white':a.color;
+  if(a.burst){const u=a.d*(.37+glint*.8)/100;ctx.scale(u,u);ctx.fill(starPath)}
+  else if(a.square){ctx.rotate(Math.PI/4);ctx.fillRect(-r,-r,a.d,a.d)}
+  else{ctx.shadowBlur=3*scale;ctx.shadowColor='#caffffbf';ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.fill()}
+  ctx.restore()
+ }
+}
+// guide.js guideCard for a discovered card at evolution k
+function albumCard(x,k,lazy){
+ const c=D.card,st=x.cd.st[k],f=st[4];
+ return '<span class="tc stage'+k+(k?' holo':'')+'" style="--tint:'+D.colors[x.k]+'"><span class="inner"><span class="name"><b>'+x.name+'</b><span class="hp">'+st[0]+' ♥</span></span>'+
+  '<span class="window"><span class="arenaArt">'+picture(x,k,lazy,.98)+'</span><span class="spark"></span></span>'+
+  '<span class="tag"><span>'+lvText(1+20*k)+'</span><b>'+D.tiers[x.k]+'</b><span>'+x.code+'</span></span>'+
+  '<span class="power"><span><img alt="" class="ic" src="'+c.fist+'">'+c.dmg+'</span><b>'+st[5]+' '+c.per+'</b></span>'+
+  '<span class="skill">'+c.padlock+c.skill+'</span></span></span>'
+}
+const strip=(x,k)=>scope('species','gcStrip','<div class="evoDetail"><div class="evolutions"></div></div>',
+ D.card.types.map((type,i)=>'<button type="button" class="evoCell guideForm" data-stage="'+i+'" aria-pressed="'+(i===k)+'">'+albumCard(x,i)+'<strong>'+lvText(1+20*i)+'</strong><small>'+type+'</small></button>').join(''));
+// item level control shared by the picker and the item pages
+const lvControl=lv=>'<div class="gearLv"><span>'+w.gearLv+'</span><button type="button" data-lv="-1" aria-label="'+w.less+'">−</button><output>'+lvText(lv)+'</output><button type="button" data-lv="1" aria-label="'+w.more+'">+</button></div>';
+const maxGearLv=()=>gearOf(0).b.length,clampLv=n=>Math.max(1,Math.min(maxGearLv(),n));
+function picker(){
+ const l=D.lists['card-gear'];
+ return '<dialog class="pick" aria-labelledby="pickH"><div class="pickHead"><h2 id="pickH">'+w.pickTitle+'</h2><button type="button" class="pickX" aria-label="'+w.close+'">×</button></div>'+
+  '<p class="pickRule">'+w.gearRule+' <a href="#/card-gear">'+w.gearHow+'</a></p>'+lvControl(deck.lv)+
+  '<button type="button" class="pickNone" data-j="-1">'+w.remove+'</button>'+
+  l.filters.map((f,r)=>'<h3 style="--c:'+f[1]+'">'+f[0]+'</h3><ul class="pickList">'+l.items.filter(g=>g.k===r).map(g=>'<li><button type="button" data-j="'+g.id+'" aria-pressed="false"><span class="gcScope">'+badge(g.id)+'</span><span class="pn"><b>'+g.name+'</b><small>'+g.skill+'</small></span><strong></strong></button>'+
+   '<a href="#/card-gear/'+g.id+'" aria-label="'+esc(w.about(g.name))+'">›</a></li>').join('')+'</ul>').join('')+'</dialog>'
+}
+
 /* collection lists */
 const views={};
 const colour=(l,x)=>{const c=l.filters?.[x.k]?.[1];return c==='#1f2937'?'#5b6b8c':c||'var(--line)'};
 function listView(id){
- const l=D.lists[id],v=views[id]??={q:'',k:-1,ty:-1,sort:'def'};
+ const l=D.lists[id],v=views[id]??={q:'',k:-1,ty:-1,sort:'def'},album=id==='creatures';
  const sorts=l.filters?Object.entries(w.sorts).filter(([k])=>k!=='pow'||['creatures','card-gear'].includes(id)):[];
  return [l.title,'<p class="crumb"><a href="#/">'+w.home+'</a> › <a href="#/'+l.page+'">'+(pageOf(l.page)?.title||'')+'</a></p><h1>'+l.title+'</h1><p class="sum">'+l.summary+'</p>'+
   '<div class="tools"><div class="find"><input type="search" id="find" enterkeyhint="search" autocomplete="off" placeholder="'+w.search+'" aria-label="'+w.search+'" value="'+esc(v.q)+'">'+
   (l.types?'<select id="types" aria-label="'+w.allTypes+'"><option value="-1">'+w.allTypes+'</option>'+l.types.map((t,i)=>'<option value="'+i+'"'+(v.ty===i?' selected':'')+'>'+t+'</option>').join('')+'</select>':
    sorts.length?'<select id="sort" aria-label="'+w.sorts.def+'">'+sorts.map(([k,t])=>'<option value="'+k+'"'+(v.sort===k?' selected':'')+'>'+t+'</option>').join('')+'</select>':'')+'</div>'+
   (l.filters?'<div class="chips">'+[[w.all],...l.filters].map((f,i)=>'<button type="button" class="chip" data-k="'+(i-1)+'" aria-pressed="'+(v.k===i-1)+'">'+(i?'<i style="--c:'+colour(l,{k:i-1})+'"></i>':'')+f[0]+'</button>').join('')+'</div>':'')+'</div>'+
-  '<div class="count"><span role="status"></span><button type="button" id="clear" hidden>'+w.clear+'</button></div><div class="grid'+(l.items[0].tall?' tall':'')+(l.items[0].wide?' wideGrid':'')+'"></div>'+foot(),()=>{
-   const grid=main.querySelector('.grid');
+  '<div class="count"><span role="status"></span><button type="button" id="clear" hidden>'+w.clear+'</button></div>'+
+  (album?scope('book','gcAlbum','<div class="guideGrid albumGrid"></div>',''):'<div class="grid'+(l.items[0].tall?' tall':'')+(l.items[0].wide?' wideGrid':'')+'"></div>')+foot(),()=>{
+   const grid=main.querySelector(album?'.albumGrid':'.grid');
    const draw=()=>{
     const q=fold(v.q.trim()),items=l.items.filter(x=>(v.k<0||x.k===v.k)&&(v.ty<0||x.ty===v.ty)&&(!q||fold(x.name+' '+x.sub+' '+x.rows.map(r=>r[1]).join(' ')).includes(q)));
     if(v.sort==='name')items.sort((a,b)=>a.name.localeCompare(b.name,lang));else if(v.sort==='pow')items.sort((a,b)=>b.n-a.n);else items.sort((a,b)=>(a.k??0)-(b.k??0)||a.id-b.id);
     v.order=items.map(x=>x.id);
-    grid.innerHTML=items.map(x=>'<a class="card" style="--c:'+colour(l,x)+'" href="#/'+id+'/'+x.id+'"><img src="'+x.img+'" alt="" loading="lazy"'+(x.inv?' class="inv"':'')+'><b>'+x.name+'</b><small>'+x.sub+'</small></a>').join('');
+    grid.innerHTML=items.map(x=>album?'<a class="tcLink" href="#/creatures/'+x.id+'">'+albumCard(x,0,true)+'</a>':
+     '<a class="card" style="--c:'+colour(l,x)+'" href="#/'+id+'/'+x.id+'"><img src="'+x.img+'" alt="" loading="lazy"'+(x.inv?' class="inv"':'')+'><b>'+x.name+'</b><small>'+x.sub+'</small></a>').join('');
     main.querySelector('.count span').textContent=w.results(items.length);
     $('clear').hidden=!(v.q||v.k>=0||v.ty>=0);
     main.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===v.k))
@@ -148,24 +252,52 @@ function listView(id){
    draw()
   }]
 }
+// Creature page: the big card, the evolution strip that switches it and the item picker behind the slot row.
+function creatureCard(x){
+ const slot=main.querySelector('.bigSlot'),dlg=main.querySelector('dialog.pick'),cells=[...main.querySelectorAll('.evoCell')];let k=0;
+ const draw=focus=>{slot.innerHTML=bigCard(x,k,deck.gear,deck.lv,true,true);foil(slot.querySelector('.arrival'));const tap=slot.querySelector('.slotTap');tap.onclick=open;if(focus)tap.focus()};
+ const rows=()=>{dlg.querySelector('output').textContent=lvText(deck.lv);
+  dlg.querySelectorAll('[data-j]').forEach(b=>{const j=+b.dataset.j;b.setAttribute('aria-pressed',j===deck.gear);if(j>=0)b.querySelector('strong').textContent=gearOf(j).bt[deck.lv-1]+D.card.dps});
+  dlg.querySelector('.pickNone').disabled=deck.gear<0;dlg.classList.toggle('has',deck.gear>=0)};
+ function open(){rows();dlg.showModal();(dlg.querySelector('[aria-pressed=true]')||dlg.querySelector('.pickX')).focus()}
+ cells.forEach(b=>b.onclick=()=>{k=+b.dataset.stage;cells.forEach(o=>o.setAttribute('aria-pressed',o===b));draw()});
+ dlg.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{deck.gear=+b.dataset.j;dlg.close();draw(true)});
+ dlg.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{deck.lv=clampLv(deck.lv+ +b.dataset.lv);rows();draw()});
+ dlg.querySelector('.pickX').onclick=()=>dlg.close();
+ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ dlg.onclose=()=>slot.querySelector('.slotTap')?.focus({preventScroll:true});
+ draw()
+}
+// Card Gear page: the first creature wearing this item, at a level the reader picks
+function gearExample(ex,j,lv){
+ const slot=main.querySelector('.bigSlot'),out=main.querySelector('.gearLv output');
+ const draw=()=>{slot.innerHTML=bigCard(ex,0,j,lv,false,false);foil(slot.querySelector('.arrival'));out.textContent=lvText(lv)};
+ main.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{lv=clampLv(lv+ +b.dataset.lv);draw()});
+ main.querySelector('.tryOn').onclick=()=>{deck.gear=j;deck.lv=lv};
+ draw()
+}
 function item(id,n){
  const l=D.lists[id],x=l.items.find(y=>y.id===n);if(!x)return;
  const order=views[id]?.order?.includes(n)?views[id].order:[...l.items].sort((p,q)=>(p.k??0)-(q.k??0)||p.id-q.id).map(y=>y.id),at=order.indexOf(n),near=[order[at-1],order[at+1]].map(i=>l.items.find(y=>y.id===i));
  const facts='<dl class="facts">'+x.rows.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>',beast=id==='creatures',tier=l.filters?.[x.k]?.[0];
  const link=(y,k)=>y?'<a href="#/'+id+'/'+y.id+'">'+(k?y.name+(x.wide?'':'<img src="'+y.img+'" alt="">'):(x.wide?'':'<img src="'+y.img+'" alt="">')+y.name)+'</a>':'<span style="flex:1"></span>';
  let top=x.wide?'<div class="scene"><img class="bg'+(x.inv?' inv':'')+'" src="'+x.img+'" alt=""><img class="who" src="'+x.leaderImg+'" alt="'+esc(x.rows[1][1])+'"></div>':
-  '<div><div class="big'+(x.tall?' tall':'')+'" style="--c:'+colour(l,x)+'"><div class="name"><h1>'+x.name+'</h1><span class="pill">'+tier+'</span></div><div class="pic"><img id="pic" src="'+x.img+'" alt="'+esc(x.name)+'"></div></div>'+
-  (beast?'<div class="forms" style="margin-top:10px">'+D.forms.map((f,k)=>'<button type="button" data-f="'+k+'" aria-pressed="'+!k+'"><img src="'+(k&&x.fm[k-1]?'img/c/'+n+'-'+x.fm[k-1]+'.webp':x.img)+'" alt="">'+f+'<br>'+w.lv+(1+20*k)+'</button>').join('')+'</div>':'')+'</div>';
+  beast?'<div class="cardCol"><div class="bigSlot">'+bigCard(x,0,deck.gear,deck.lv,true,true)+'</div><h2 class="sec stripH">'+w.stages+'</h2>'+strip(x,0)+'<p class="cardNote">'+w.cardNote+'</p>'+picker()+'</div>':
+  '<div><div class="big'+(x.tall?' tall':'')+'" style="--c:'+colour(l,x)+'"><div class="name"><h1>'+x.name+'</h1><span class="pill">'+tier+'</span></div><div class="pic"><img id="pic" src="'+x.img+'" alt="'+esc(x.name)+'"></div></div></div>';
  let info=(x.wide?'<h1>'+x.name+'</h1>':'')+facts;
  if(beast){
   const same=l.items.filter(y=>y.k===x.k&&!y.ev).length;
   info+=x.ev?'<p>'+w.event+' <a href="#/adventure">'+(pageOf('adventure')?.title||'')+'</a></p>':'<div class="luck"><b>'+w.chance+'</b><div class="luckIn"></div><div class="luckTop"><output class="res" style="text-align:left"></output></div><p class="say"></p><p>'+w.sameTier(same,tier)+'</p></div>';
   info+='<div class="tableWrap"><table><caption>'+(lang==='tr'?'Seviyeye göre hasar (saniyede)':'Damage by level (per second)')+'</caption><tbody>'+x.lv.map(r=>'<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td></tr>').join('')+'</tbody></table></div>'
  }
+ const ex=D.lists.creatures.items[0],gearLv=id==='card-gear'?clampLv(deck.gear===n?deck.lv:1):0;
+ if(gearLv)info+='<h2 class="sec">'+w.onCard+'</h2><p>'+w.example(ex.name)+'</p><div class="bigSlot">'+bigCard(ex,0,n,gearLv,false,false)+'</div>'+lvControl(gearLv)+
+  '<ul class="rows"><li><a href="#/creatures/'+ex.id+'" class="tryOn">'+w.tryOn+'</a></li></ul>';
  if(x.note)info+='<p>'+x.note+'</p>';
  if(x.wild)info+='<h2 class="sec">'+D.wild+'</h2><p>'+D.wildNote+'</p><div class="grid">'+x.wild.map(i=>D.lists.creatures.items[i]).map(y=>'<a class="card" style="--c:'+colour(D.lists.creatures,y)+'" href="#/creatures/'+y.id+'"><img src="'+y.img+'" alt="" loading="lazy"><b>'+y.name+'</b><small>'+y.sub+'</small></a>').join('')+'</div>';
  return [x.name,'<p class="crumb"><a href="#/list-'+id+'">'+l.title+'</a> › '+(pageOf(l.page)?'<a href="#/'+l.page+'">'+w.how+'</a>':'')+'</p><div class="show">'+top+'<div>'+info+'</div></div><div class="pair">'+link(near[0],0)+link(near[1],1)+'</div>'+foot(),()=>{
-  main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{$('pic').src=b.querySelector('img').src;main.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+  if(beast)creatureCard(x);
+  if(gearLv)gearExample(ex,n,gearLv);
   const box=main.querySelector('.luck');
   if(box)luckControl(box,()=>{
    const same=l.items.filter(y=>y.k===x.k&&!y.ev).length,v=D.luck[myLuck-1][x.k]/same,first=D.luck.findIndex(o=>o[x.k]>0)+1;
