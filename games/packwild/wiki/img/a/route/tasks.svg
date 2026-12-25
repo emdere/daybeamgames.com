@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+ <defs>
+  <linearGradient id="wood" x2="0" y2="1">
+   <stop stop-color="#ffbf5b"/><stop offset=".6" stop-color="#c96320"/><stop offset="1" stop-color="#8a3214"/>
+  </linearGradient>
+  <linearGradient id="paper" x2=".2" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#ffdf8a"/>
+  </linearGradient>
+  <linearGradient id="tick" x2="0" y2="1">
+   <stop stop-color="#c7ff43"/><stop offset=".45" stop-color="#61f817"/><stop offset="1" stop-color="#00ac39"/>
+  </linearGradient>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round" transform="rotate(-10 40 40)">
+  <rect x="10" y="10" width="55" height="63" rx="8" fill="url(#wood)" stroke="#27101a" stroke-width="4.5"/>
+  <rect x="16" y="16" width="43" height="49" rx="4" fill="url(#paper)" stroke="#773319" stroke-width="2.5"/>
+  <path d="M23 20v-7q0-3 6-3h1a8 8 0 0 1 16 0h2q5 0 5 4v6z" fill="#ff5238" stroke="#341325" stroke-width="4"/>
+  <path d="M27 14h22" stroke="#ffb696" stroke-width="3"/>
+  <circle cx="38" cy="9" r="2.5" fill="#521728"/>
+  <path d="M24 32h3m9 0h15M24 43h3m9 0h10M24 54h3" stroke="#854125" stroke-width="5"/>
+ </g>
+ <path d="M29 54l10-10 11 10 19-23 9 9-27 34z" fill="#156132" stroke="#181424" stroke-width="4.5" stroke-linejoin="round"/>
+ <path d="M31 54l8-8 11 10 19-23 7 6-26 30z" fill="url(#tick)"/>
+ <path d="M35 53l4-4 11 10 19-23" stroke="#f4ffbd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+ <defs>
+  <linearGradient id="grass" x2="0" y2="1">
+   <stop stop-color="#fff998"/><stop offset=".5" stop-color="#aaff49"/><stop offset="1" stop-color="#26bf60"/>
+  </linearGradient>
+  <linearGradient id="pin" x2=".2" y2="1">
+   <stop stop-color="#ff9e35"/><stop offset=".35" stop-color="#ff4432"/><stop offset="1" stop-color="#c50841"/>
+  </linearGradient>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M3 71l7-45 19-9 20 8 19-8 9 46-26 12-24-9z" fill="#fff5c0" stroke="#211124" stroke-width="4.5"/>
+  <path d="M8 65l6-36 15-7 20 8 16-8 7 38-21 10-24-9z" fill="url(#grass)"/>
+  <path d="M15 33l10-12 8 10 5-5 12 15-18-4z" fill="#208f70"/>
+  <path d="M18 29l7-9 7 9-6-2-3 3z" fill="white"/>
+  <path d="M36 65Q50 51 23 44L12 40l1-8 16 6q33 10 18 31z" fill="#2cd8ff"/>
+  <path d="M28 20l-1 43 24 9-2-44z" fill="#004173" fill-opacity=".24"/>
+  <path d="M17 55Q34 43 56 51" fill="none" stroke="#442037" stroke-width="4.8" stroke-dasharray="3 9"/>
+  <path d="M12 50l9 9m-9 0 9-9" stroke="#812436" stroke-width="5"/>
+  <ellipse cx="55" cy="52" rx="12" ry="4" fill="#064932" opacity=".65"/>
+  <path d="M55 52C52 48 36 34 36 22a19 19 0 1 1 38 0c0 12-16 26-19 30Z" fill="url(#pin)" stroke="#2b1021" stroke-width="4.5"/>
+  <circle cx="55" cy="22" r="8" fill="#fffadd" stroke="#911432" stroke-width="3"/>
+  <path d="M42 18q3-10 14-10" fill="none" stroke="#ffe7ac" stroke-width="4"/>
+ </g>
+</svg>

@@ -20,9 +20,14 @@ Each game has a page in both languages and its own folder for game-specific file
 | Game page | `/en/games/<slug>/`, `/tr/games/<slug>/` (short: `/games/<slug>/`) |
 | Game files (wiki, press kit, ...) | `/games/<slug>/...` |
 
-Games are registered in `tools/games.py` (`GAMES`). To add a game or refresh its files (e.g. after rebuilding the
-Mine by Day wiki), edit the registry if needed and run `python tools/games.py`, then commit. Legal pages are shared
-by all games.
+Games are registered in `tools/games.py` (`GAMES`). To add a game or refresh its files (e.g. after rebuilding a
+wiki), edit the registry if needed and run `python tools/games.py <slug>` (no slug: all games), then commit. Legal
+pages are shared by all games.
+
+| Wiki | URL |
+|---|---|
+| Mine by Day | `/games/mine-by-day/wiki/` |
+| Packwild | `/games/packwild/wiki/` (`?lang=tr` or `?lang=en`, then `#/<page>`; phone language if omitted) |
 
 ## Google Play Console
 - Privacy policy URL: `https://daybeamgames.com/en/privacy/`

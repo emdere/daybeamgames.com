@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 136">
+<defs>
+ <linearGradient id="pine" x2=".3" y2="1"><stop stop-color="#a4ee49"/><stop offset=".48" stop-color="#17a862"/><stop offset="1" stop-color="#005447"/></linearGradient>
+ <g id="branch">
+ <path fill="url(#pine)" d="M50 15Q38 39 15 54Q9 61 31 60L28 66Q32 70 44 64Q50 76 59 64Q79 71 71 60Q94 62 83 53Q62 37 50 15Z"/>
+ <path fill="#aff1ff" stroke="#10435a" stroke-width="2" d="M50 15Q38 39 15 54Q12 64 31 54Q33 62 45 55Q52 63 57 55Q71 62 70 53Q90 62 83 53Q62 37 50 15Z"/>
+ <path fill="white" stroke="none" d="M50 19Q34 44 19 53L37 47Q35 57 49 49L56 52L59 47L79 52Z"/>
+ </g>
+ <g id="ball"><circle r="5"/><circle cx="-1.5" cy="-1.5" r="2" stroke="none" fill="#fff"/></g>
+ <g id="gift"><path d="M2 6L17 0L33 6V24L17 31L2 25Z"/><path fill="#520428" opacity=".36" stroke="none" d="M17 13L33 6V24L17 31Z"/><path d="M2 6L17 13L33 6M17 13V30" fill="none" stroke-width="1.5"/><path d="M10 27V10L25 4M25 26V10L10 4" fill="none" stroke="#ffe246" stroke-width="5"/><path fill="#ffcd24" stroke-width="2" d="M17 6C-3 5 9-12 17 1C25-11 36 5 17 6Z"/></g>
+</defs>
+<ellipse cx="50" cy="119" rx="48" ry="10" fill="#172b30" opacity=".35"/>
+<g stroke="#182229" stroke-width="3" stroke-linejoin="round">
+<rect x="42" y="95" width="17" height="24" rx="3" fill="#a55a26"/>
+<use href="#branch" transform="translate(-11 25) scale(1.22)"/>
+<use href="#branch" transform="translate(4 16) scale(.92)"/>
+<use href="#branch" transform="translate(15 7) scale(.7)"/>
+<path fill="#ffd320" stroke="#612b10" d="M50 2L55 12L67 14L58 22L60 34L50 28L40 34L42 22L33 14L45 12Z"/>
+<path stroke="#fff9ae" fill="none" d="M41 16L47 15L50 9"/>
+<path stroke="#ffd431" fill="none" d="M29 65Q53 88 75 63M15 94Q47 113 83 90"/>
+<g stroke-width="2">
+<use href="#ball" x="39" y="49" fill="#ff264a"/><use href="#ball" x="59" y="53" fill="#ffce03"/>
+<use href="#ball" x="35" y="70" fill="#ffc80a"/><use href="#ball" x="54" y="75" fill="#ff2354"/><use href="#ball" x="70" y="68" fill="#49deff"/>
+<use href="#ball" x="24" y="98" fill="#ff2446"/><use href="#ball" x="45" y="102" fill="#47dfff"/><use href="#ball" x="67" y="98" fill="#ffca00"/>
+</g>
+<use href="#gift" transform="translate(6 101) scale(.93)" fill="#e92548"/>
+<use href="#gift" transform="translate(61 104) scale(.82)" fill="#ab45e9"/>
+</g></svg>

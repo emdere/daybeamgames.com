@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+ <defs>
+  <linearGradient id="gold" x2=".2" y2="1">
+   <stop stop-color="#fffac3"/><stop offset=".32" stop-color="#ffd426"/><stop offset=".6" stop-color="#ff9505"/><stop offset=".82" stop-color="#ffe45a"/><stop offset="1" stop-color="#f37a00"/>
+  </linearGradient>
+  <linearGradient id="sky" x2="0" y2="1">
+   <stop stop-color="#b56cff"/><stop offset=".52" stop-color="#6b20d0"/><stop offset="1" stop-color="#310983"/>
+  </linearGradient>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M19 40 5 68l14-2 6 11 15-22 15 22 6-11 14 2-14-28Z" fill="#ff3472" stroke="#210d2d" stroke-width="4"/>
+  <path d="m20 44-8 17 9-2 5 10 10-16m24-9 8 17-9-2-5 10-10-16" fill="#bb114a"/>
+  <path d="M40 3 73 14l-4 29Q66 57 40 72 14 57 11 43L7 14Z" stroke="#241029" stroke-width="4.5" fill="url(#gold)"/>
+  <path d="m11 16 29-10 29 10" fill="none" stroke="#fffddd" stroke-width="3"/>
+  <path d="m40 13 24 8-3 21Q59 51 40 62 21 51 19 42L16 21Z" fill="url(#sky)" stroke="#733216" stroke-width="3"/>
+  <path d="M42 20a17 17 0 1 0 14 22c-17 5-26-13-14-22Z" fill="url(#gold)" stroke="#3f125c" stroke-width="3"/>
+  <path d="M34 25q-10 7-5 18" fill="none" stroke="#fffbc2" stroke-width="3"/>
+  <path d="m50 18 3.5 8L62 29l-8.5 3-3.5 8-3-8-9-3 9-3Z" fill="#fff89b" stroke="#672153" stroke-width="2"/>
+  <path d="M40 1 47 8l-7 7-7-7Z" fill="#20eaff" stroke="#311646" stroke-width="2.5"/>
+ </g>
+</svg>

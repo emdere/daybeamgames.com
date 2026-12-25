@@ -2,7 +2,8 @@
 
 The site itself has no build step. Run this after adding a game or updating a game's files, then commit:
 
-    python tools/games.py
+    python tools/games.py              copy the files of every game, write all pages
+    python tools/games.py packwild     copy the files of the named games only, write all pages
 
 Layout it produces:
     /en/games/ , /tr/games/                      game list (per language)
@@ -14,12 +15,15 @@ Legal pages (/privacy, /terms, /delete-account) are shared by all games and are 
 """
 import os
 import shutil
+import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 # ---- registry -------------------------------------------------------------------------------------------------
-# files: published path under /games/<slug>/  ->  absolute source file (copied as-is on every run)
-# links: buttons on the game page; 'path' is relative to /games/<slug>/, or a full https:// URL (store links)
+# files: published path under /games/<slug>/  ->  absolute source file or folder (copied as-is on every run;
+#        a folder replaces the published one, so files removed from the source disappear here too)
+# links: buttons on the game page; 'path' is relative to /games/<slug>/, or a full https:// URL (store links);
+#        use {'en': ..., 'tr': ...} when it differs per language
 GAMES = [
     {
         'slug': 'mine-by-day',
@@ -34,6 +38,21 @@ GAMES = [
         },
         'links': [
             {'path': 'wiki/', 'label': {'en': 'Wiki (Turkish)', 'tr': 'Wiki'}},
+        ],
+    },
+    {
+        'slug': 'packwild',
+        'name': 'Packwild',
+        'status': {'en': 'In development', 'tr': 'Geliştiriliyor'},
+        'tagline': {
+            'en': 'Open packs, discover 180 monster species and evolve your favorite cards.',
+            'tr': 'Paket aç, 180 canavar türünü keşfet ve favori kartlarını evrimleştir.',
+        },
+        'files': {
+            'wiki': r'D:\Projects\Personal\Capybara Idle\Packwild-Wiki\site',
+        },
+        'links': [
+            {'path': {'en': 'wiki/?lang=en', 'tr': 'wiki/?lang=tr'}, 'label': {'en': 'Wiki', 'tr': 'Wiki'}},
         ],
     },
 ]
@@ -134,20 +153,39 @@ def write(path, text):
         f.write(text)
 
 
-def link_href(g, link, rel):
+def link_href(g, link, rel, lang):
     p = link['path']
+    if isinstance(p, dict):
+        p = p[lang]
     return p if p.startswith('http') else f"{rel}games/{g['slug']}/{p}"
 
 
+def copy(src, full):
+    """Copy a file or a whole folder; returns the published size in bytes."""
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    if os.path.isfile(src):
+        shutil.copyfile(src, full)
+        return os.path.getsize(full)
+    if os.path.isdir(full):
+        shutil.rmtree(full)
+    shutil.copytree(src, full)
+    return sum(os.path.getsize(os.path.join(d, f)) for d, _, names in os.walk(full) for f in names)
+
+
 def main():
+    only = sys.argv[1:]
+    unknown = set(only) - {g['slug'] for g in GAMES}
+    if unknown:
+        raise SystemExit(f"unknown game: {', '.join(sorted(unknown))}")
     for g in GAMES:
+        if only and g['slug'] not in only:
+            continue
         for dst, src in g['files'].items():
-            if not os.path.isfile(src):
+            # a folder source must hold a page, so a missing or half-built one never replaces the published copy
+            if not os.path.isfile(src) and not os.path.isfile(os.path.join(src, 'index.html')):
                 raise SystemExit(f"missing source for games/{g['slug']}/{dst}: {src}")
-            full = os.path.join(ROOT, 'games', g['slug'], *dst.split('/'))
-            os.makedirs(os.path.dirname(full), exist_ok=True)
-            shutil.copyfile(src, full)
-            print('copied', f"games/{g['slug']}/{dst}", f'{os.path.getsize(full) // 1024} KB')
+            size = copy(src, os.path.join(ROOT, 'games', g['slug'], *dst.split('/')))
+            print('copied', f"games/{g['slug']}/{dst}", f'{size // 1024} KB')
 
     for lang in ('en', 'tr'):
         t = T[lang]
@@ -166,7 +204,7 @@ def main():
 
         rel = '../../../'
         for g in GAMES:
-            buttons = '\n'.join(f'      <a class="contact-link" href="{link_href(g, l, rel)}">{l["label"][lang]}</a>'
+            buttons = '\n'.join(f'      <a class="contact-link" href="{link_href(g, l, rel, lang)}">{l["label"][lang]}</a>'
                                 for l in g['links'])
             write(f"{lang}/games/{g['slug']}/index.html", page(
                 lang, rel, f"{g['name']} · Daybeam Games", g['tagline'][lang],
